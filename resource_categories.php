@@ -116,6 +116,7 @@ $rows = resQuery(
             <p>
                 <button type="submit" name="save" value="1"><?= $formId ? 'Update' : 'Add' ?></button>
                 <?php if ($formId): ?><a href="resource_categories.php">Cancel</a><?php endif; ?>
+                <a href="resource_monitor.php">Back to Resource Inventory</a>
             </p>
         </form>
 

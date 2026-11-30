@@ -58,7 +58,7 @@ $rows = $query
         <form method="post">
             <input type="text" name="type_name" placeholder="Type name (e.g. Typhoon)" required>
             <input type="text" name="description" placeholder="Short description">
-            <button type="submit">Add</button>
+            <button type="submit" style = "display:block; margin-top: 12px;">Add</button>
         </form>
 
         <h2>All Disaster Types</h2>

@@ -174,7 +174,10 @@ $isEdit = $editing || (!empty($_POST['resident_id']));
                 <label>Emergency Contact</label>
                 <input type="text" name="emergency_contact" maxlength="100" value="<?= errEsc($f['emergency_contact']) ?>" placeholder="Name and/or number">
 
-                <button type="submit"><?= $isEdit ? 'Save Changes' : 'Register Resident' ?></button>
+                <p>
+                <button type="submit">Register Resident</button>
+                <a href="resident_monitor.php">Back to Resident Monitoring</a>
+                </p>
             </form>
         <?php endif; ?>
     </main>

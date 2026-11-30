@@ -46,7 +46,7 @@ if ($selectedId !== '') {
     <?php include 'includes/header.php'; ?>
 
     <main>
-        <h1>Disaster &rarr; Affected Residents</h1>
+        <h1>Disaster - Affected Residents</h1>
         <p>Select a disaster to see which households and residents are in its affected area.</p>
 
         <form method="get" class="filter-bar">

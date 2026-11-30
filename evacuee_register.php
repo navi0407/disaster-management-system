@@ -132,7 +132,7 @@ $centers = dbQueryAll($conn, "SELECT * FROM evacuation_centers WHERE status = 'A
             <form method="post">
                 <label>Disaster</label>
                 <select name="disaster_id">
-                    <option value="">-- Select disaster --</option>
+                    <option value=""> Select disaster </option>
                     <?php foreach ($disasters as $d): ?>
                         <option value="<?= (int) $d['disaster_id'] ?>" <?= $f['disaster_id'] === (string) $d['disaster_id'] ? 'selected' : '' ?>>
                             <?= errEsc($d['disaster_number'] . ' - ' . $d['disaster_name']) ?>
@@ -142,7 +142,7 @@ $centers = dbQueryAll($conn, "SELECT * FROM evacuation_centers WHERE status = 'A
 
                 <label>Resident</label>
                 <select name="resident_id">
-                    <option value="">-- Select resident --</option>
+                    <option value=""> Select resident </option>
                     <?php foreach ($residents as $r): ?>
                         <option value="<?= (int) $r['resident_id'] ?>" <?= $f['resident_id'] === (string) $r['resident_id'] ? 'selected' : '' ?>>
                             <?= errEsc($r['last_name'] . ', ' . $r['first_name']) ?>
@@ -154,7 +154,7 @@ $centers = dbQueryAll($conn, "SELECT * FROM evacuation_centers WHERE status = 'A
 
                 <label>Evacuation Center</label>
                 <select name="center_id">
-                    <option value="">-- Select center --</option>
+                    <option value=""> Select center </option>
                     <?php foreach ($centers as $c): ?>
                         <?php $available = (int) $c['capacity'] - (int) $c['current_occupancy']; ?>
                         <option value="<?= (int) $c['center_id'] ?>" <?= ($available <= 0 && !$canOverride) ? 'disabled' : '' ?>
@@ -174,7 +174,10 @@ $centers = dbQueryAll($conn, "SELECT * FROM evacuation_centers WHERE status = 'A
                 <input type="text" name="special_needs" maxlength="255" value="<?= errEsc($f['special_needs']) ?>"
                     placeholder="e.g. Needs maintenance medicine, uses a wheelchair">
 
-                <button type="submit">Check In Evacuee</button>
+                <p>
+                    <button type="submit">Check In Evacuee</button>
+                    <a href="evacuee_monitor.php">Back to Evacuee Monitoring</a>
+                </p>
             </form>
         <?php endif; ?>
     </main>

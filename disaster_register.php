@@ -118,7 +118,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <label>Date Started (optional)</label>
             <input type="datetime-local" name="date_started" max="<?= date('Y-m-d\TH:i') ?>" value="<?= errEsc($f['date_started']) ?>">
 
-            <button type="submit">Register Disaster</button>
+            <p>
+                <button type="submit">Register Disaster</button>
+                <a href="disaster_monitor.php">Back to Disaster Monitoring</a>
+            </p>
         </form>
     </main>
 

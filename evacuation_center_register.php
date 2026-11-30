@@ -128,7 +128,10 @@ $isEdit = $editing || !empty($_POST['center_id']);
             <label>Facilities</label>
             <input type="text" name="facilities" maxlength="255" value="<?= errEsc($f['facilities']) ?>" placeholder="e.g. Water, toilets, medical area">
 
-            <button type="submit"><?= $isEdit ? 'Save Changes' : 'Register Center' ?></button>
+            <p>
+                <button type="submit">Register Center</button>
+                <a href="evacuation_center_monitor.php">Back to Evacuation Center Monitoring</a>
+            </p>
         </form>
     </main>
 

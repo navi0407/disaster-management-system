@@ -71,7 +71,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <label>Address</label>
             <input type="text" name="address" maxlength="150" placeholder="Street / Purok" value="<?= errEsc($f['address']) ?>">
 
-            <button type="submit">Register Household</button>
+            <p>
+                <button type="submit">Register Household</button>
+                <a href="household_monitor.php">Back to Household Monitoring</a>
+            </p>
         </form>
 
         <p>Once this household is saved, you can register residents into it and assign a household head.</p>
