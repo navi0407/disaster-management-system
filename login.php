@@ -267,14 +267,14 @@ $notes = [
         .notice {
             background: #e6f6ee;
             border: 1px solid #b9e3cf;
-            border-left: 4px solid #1d9e75;
+            /*border-left: 4px solid #1d9e75;*/
             color: #146b50;
         }
 
         .error {
             background: #f7e9ea;
             border: 1px solid #e6c3c6;
-            border-left: 4px solid #a93239;
+            /*border-left: 4px solid #a93239;*/
             color: #8c1d2a;
         }
 
@@ -338,6 +338,35 @@ $notes = [
             text-align: center;
         }
 
+        .test-account {
+            margin-top: 16px;
+            font-size: 13px;
+        }
+
+        .test-account summary {
+            cursor: pointer;
+            font-weight: 500;
+            color: #a93239;
+        }
+
+        .test-account table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        .test-account th,
+        .test-account td {
+            border: 1px solid #e6e1e1;
+            padding: 6px 8px;
+            text-align: left;
+        }
+
+        .test-account th {
+            background: #f6f4f4;
+            color: #2f3032;
+        }
+
         @media (max-width: 800px) {
             .split {
                 grid-template-columns: 1fr;
@@ -396,7 +425,7 @@ $notes = [
                     </ul>
                 </div>
             </div>
-            <div class="brand-foot">Final Project, Software Engineering</div>
+            <div class="brand-foot">Ivan John M. Gawayen <br> Final Project, Software Engineering</div>
         </section>
 
         <main class="form-panel">
@@ -419,7 +448,58 @@ $notes = [
                     <label class="show-pw"><input type="checkbox" onclick="document.getElementById('pw').type = this.checked ? 'text' : 'password'"> Show password</label>
                     <button type="submit" class="btn">Log in</button>
                 </form>
-                <p class="form-note">Authorized users only. Logins are recorded in the audit trail.</p>
+                <p class="form-note">Test accounts only. Logins are recorded in the audit trail.</p>
+
+                <details class = "test-account">
+                    <summary>Test Accounts</summary>
+                    <table>
+                        <tr>
+                            <th>Username</th>
+                            <th>Password</th>
+                            <th>Role</th>
+                        </tr>
+                        <tr>
+                            <td>admin</td>
+                            <td>Admin@2026</td>
+                            <td>Administrator</td>
+                        </tr>
+                        <tr>
+                            <td>disaster</td>
+                            <td>Disaster@2026</td>
+                            <td>Disaster Officer</td>
+                        </tr>
+                        <tr>
+                            <td>resident</td>
+                            <td>Resident@2026</td>
+                            <td>Resident</td>
+                        </tr>
+                        <tr>
+                            <td>evacuation</td>
+                            <td>Evac@2026</td>
+                            <td>Evacuation Officer</td>
+                        </tr>
+                        <tr>
+                            <td>resource</td>
+                            <td>Resource@2026</td>
+                            <td>Resource Officer</td>
+                        </tr>
+                        <tr>
+                            <td>relief</td>
+                            <td>Relief@2026</td>
+                            <td>Relief Officer</td>
+                        </tr>
+                        <tr>
+                            <td>distribution</td>
+                            <td>Distrib@2026</td>
+                            <td>Distribution Officer</td>
+                        </tr>
+                        <tr>
+                            <td>management</td>
+                            <td>Mgmt@2026</td>
+                            <td>Management</td>
+                        </tr>
+                    </table>
+                </details>
             </div>
         </main>
     </div>
