@@ -20,7 +20,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         vRequired('Address', $f['address']) ?: vMax('Address', $f['address'], 150),
     ]);
 
-    // Lab 50: duplicate records. The same barangay and address is the same household.
     if (!$errors) {
         $dup = dbQueryAll(
             $conn,

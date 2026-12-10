@@ -7,7 +7,6 @@ if (session_status() === PHP_SESSION_NONE) session_start();
 $currentUserId = relCurrentUserId();
 $errors = [];
 
-// ---- Delete (only when the item has no receipts and was never given out) ----
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
     $id = (int) $_POST['delete_id'];
     $row = dbGetById($conn, 'relief_items', 'relief_item_id', $id);
@@ -25,7 +24,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
     }
 }
 
-// ---- Filters ----
 $q = trim($_GET['q'] ?? '');
 $stockFilter = $_GET['stock'] ?? '';
 $expiry = $_GET['expiry'] ?? '';

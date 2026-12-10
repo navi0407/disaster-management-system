@@ -8,7 +8,6 @@ require_once 'includes/evacuation_helpers.php';
 
 $currentUserId = $_SESSION['user_id'] ?? 1;
 
-// Only some roles may put a center over its capacity (see authCapabilities in includes/auth.php)
 $canOverride = authCan('override_capacity');
 
 $f = [
@@ -26,7 +25,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $centerId   = (int) $f['center_id'];
     $override   = $canOverride && !empty($_POST['override_capacity']);
 
-    // Lab 48: shared checks. Lab 49 rule 4: the evacuee must reference a valid disaster.
     $errors = vCollect([
         vExists($conn, 'disaster', 'disasters', 'disaster_id', $disasterId),
         vExists($conn, 'resident', 'residents', 'resident_id', $residentId),
@@ -38,7 +36,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             mysqli_begin_transaction($conn);
 
-            // Lock the center row so two check-ins at the same moment can't both take the last spot
             $lock = mysqli_prepare($conn, "SELECT * FROM evacuation_centers WHERE center_id = ? FOR UPDATE");
             mysqli_stmt_bind_param($lock, 'i', $centerId);
             mysqli_stmt_execute($lock);
@@ -47,15 +44,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $resident = dbGetById($conn, 'residents', 'resident_id', $residentId);
 
-            // Lab 49 rules, each one from includes/rules.php
             $errors = vCollect([
-                ruleDisasterOpen($conn, $disasterId),                       // rule 12: closed disasters are locked
+                ruleDisasterOpen($conn, $disasterId),                      
                 ($resident && $resident['status'] === 'Active') ? '' : 'That resident is inactive or does not exist.',
                 ($center && $center['status'] === 'Active') ? '' : 'That evacuation center is not active.',
-                ruleResidentNotCheckedIn($conn, $residentId),               // rule 3: one place at a time
-                ruleCenterHasRoom($conn, $centerId, 1, $override),          // rule 5: capacity, unless authorized
+                ruleResidentNotCheckedIn($conn, $residentId),              
+                ruleCenterHasRoom($conn, $centerId, 1, $override),          
             ]);
-            // A closed disaster is also hidden from ordinary check-in, even for an administrator
             $dis = dbGetById($conn, 'disasters', 'disaster_id', $disasterId);
             if ($dis && $dis['status'] === 'Closed' && !$errors) $errors[] = 'That disaster is closed. Records under it cannot be added.';
 
@@ -93,7 +88,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Dropdown data
 $disasters = dbQueryAll($conn, "SELECT * FROM disasters WHERE status != 'Closed' ORDER BY date_reported DESC");
 $residents = dbQueryAll(
     $conn,

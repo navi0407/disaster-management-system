@@ -1,12 +1,11 @@
 <?php
-// Lab 47: Disaster Management Dashboard. Read only. Every role can open it (the page name starts with "dashboard").
 require_once 'config/db.php';
 require_once 'includes/report_helpers.php';
 require_once 'includes/dashboard_helpers.php';
 
 $d = dashData($conn);
 
-// ---- Numbers worked out from the data ----
+
 $activeCenters = array_values(array_filter($d['centers'], fn($c) => $c['status'] === 'Active'));
 $availCap = 0;
 $totCap = 0;
@@ -26,7 +25,6 @@ foreach ($d['resources'] as $r) {
     if ($q > 0 && $q <= (int) $r['min_stock_level']) $lowRes++;
 }
 
-// ---- Chart rows ----
 $typeRows = [];
 foreach ($d['by_type'] as $r) $typeRows[] = [$r['label'], (int) $r['n'], (int) $r['n'] . ' (' . (int) $r['active'] . ' active)', 'c-blue'];
 
@@ -36,7 +34,6 @@ foreach ($d['affected_by_area'] as $r) $areaRows[] = [$r['label'], (int) $r['n']
 $evacRows = [];
 foreach ($d['evacuees_by_center'] as $r) $evacRows[] = [$r['label'], (int) $r['n'], (int) $r['n'], 'c-blue'];
 
-// Occupancy bars always run 0 to 100%, so a half-empty center looks half full.
 $occRows = [];
 foreach ($activeCenters as $c) {
     $cap = (int) $c['capacity'];

@@ -1,14 +1,12 @@
 <?php
-// Lab 42: Affected Residents Report
-// A household is affected when its barangay is the same text as a disaster's area_affected.
-// Residents are counted only when their status is Active.
+
 require_once 'config/db.php';
 require_once 'includes/report_helpers.php';
 
 $disasterId = trim($_GET['disaster_id'] ?? '');
 $disId = ($disasterId !== '' && ctype_digit($disasterId)) ? (int) $disasterId : 0;
 
-$activeOnly = ($disasterId === 'active');   // "Active disasters only": every disaster that is not Closed
+$activeOnly = ($disasterId === 'active'); 
 $hhRows = $disId
     ? rptQuery($conn, "SELECT DISTINCT h.household_id FROM households h JOIN disasters d ON TRIM(h.barangay) = TRIM(d.area_affected) WHERE d.disaster_id = ?", 'i', [$disId])
     : rptQuery($conn, "SELECT DISTINCT h.household_id FROM households h JOIN disasters d ON TRIM(h.barangay) = TRIM(d.area_affected)"
@@ -51,7 +49,6 @@ if ($hhIds) {
         $vulnTotal += (int) $r['n'];
     }
 
-    // people who are checked in at a center right now (for the chosen disaster, or any disaster)
     $cSql = "SELECT c.center_name, COUNT(DISTINCT e.resident_id) AS n
              FROM evacuees e JOIN residents r ON r.resident_id = e.resident_id
              JOIN evacuation_centers c ON c.center_id = e.center_id

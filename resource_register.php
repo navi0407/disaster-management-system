@@ -20,7 +20,6 @@ if ($id > 0) {
 }
 $categories = dbGetAll($conn, 'resource_categories', 'category_name');
 
-// Form values (from the database on edit, from the post when saving)
 $f = [
     'resource_name'    => $resource['resource_name'] ?? '',
     'category_id'      => $resource['category_id'] ?? '',
@@ -43,7 +42,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $f['min_stock_level'] = trim($_POST['min_stock_level'] ?? '');
     $f['status'] = $id ? ($_POST['status'] ?? 'Active') : 'Active';
 
-    // Lab 48: shared checks (includes/validate.php)
     $errors = array_merge($errors, vCollect([
         vRequired('Resource name', $f['resource_name']) ?: vMax('Resource name', $f['resource_name'], 100),
         vExists($conn, 'category', 'resource_categories', 'category_id', (int) $f['category_id']),
@@ -79,7 +77,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             logAudit($conn, $currentUserId, 'Updated resource', 'resources', resSummary($resource), resSummary($data), $resource['resource_code']);
         } else {
             $data['resource_code'] = generateResourceCode($conn);
-            $data['quantity_on_hand'] = 0; // stock only changes through transactions
+            $data['quantity_on_hand'] = 0;
             $newId = dbInsert($conn, 'resources', $data);
             logAudit($conn, $currentUserId, 'Added resource', 'resources', null, resSummary($data), $data['resource_code']);
         }

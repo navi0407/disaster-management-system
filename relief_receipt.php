@@ -16,7 +16,6 @@ $dateReceived = trim($_POST['date_received'] ?? date('Y-m-d'));
 $expiration = trim($_POST['expiration_date'] ?? '');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Lab 48: the shared checks from includes/validate.php
     $errors = vCollect([
         $selected <= 0 ? 'Please choose a relief item.' : '',
         vRequired('Source (who gave or delivered it)', $source) ?: vMax('Source', $source, 100),
@@ -26,7 +25,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ]);
     if (!$errors && $expiration !== '') {
         if ($expiration <= $dateReceived) $errors[] = 'Expiration date must be after the date received.';
-        // Rule 10: do not accept stock that is already expired, it could never be given out.
         elseif ($expiration < date('Y-m-d')) $errors[] = 'That item has already expired, so it cannot be received into stock.';
     }
 

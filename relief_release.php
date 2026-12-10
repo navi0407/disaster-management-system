@@ -27,11 +27,9 @@ $dist = $rows[0] ?? null;
 $households = $dist ? distBeneficiaries($conn, (int) $dist['disaster_id'], (int) $dist['center_id']) : [];
 $lines = ($dist && $dist['status'] === 'Approved') ? distRequestedLines($conn, $id) : [];
 
-// qty[item_id][household_id], signed[household_id]
 $qtyInput = is_array($_POST['qty'] ?? null) ? $_POST['qty'] : [];
 $signedInput = is_array($_POST['signed'] ?? null) ? $_POST['signed'] : [];
 
-// First visit: fill the boxes with an even split so the user only adjusts what is different.
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' && $households && $lines) {
     foreach ($lines as $ln) {
         $split = distEvenSplit((int) $ln['quantity'], count($households));
@@ -42,7 +40,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' && $households && $lines) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $dist) {
     try {
         mysqli_begin_transaction($conn);
-        // lock the request so it can only be released once
         $locked = relQuery($conn, "SELECT * FROM relief_distributions WHERE distribution_id = ? FOR UPDATE", 'i', [$id]);
         $dist = $locked[0] ?? null;
 
@@ -60,10 +57,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $dist) {
             if (!$lines) $errors[] = 'This request has no items.';
             if (!$households) $errors[] = 'No household is checked in at this center for this disaster, so there is nobody to give items to.';
 
-            // lock items in the same order every time, then check real stock
             foreach ($lines as $ln) relQuery($conn, "SELECT relief_item_id FROM relief_items WHERE relief_item_id = ? FOR UPDATE", 'i', [(int) $ln['relief_item_id']]);
 
-            $give = []; // [item_id][household_id] => qty
+            $give = [];
             foreach ($lines as $ln) {
                 $iid = (int) $ln['relief_item_id'];
                 $sum = 0;
@@ -91,7 +87,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $dist) {
             if (!$errors) {
                 $now = date('Y-m-d H:i:s');
                 $requestedText = implode(', ', array_map(fn($l) => $l['item_name'] . ' x' . $l['quantity'] . ' ' . $l['unit'], $lines));
-                // the request lines are replaced by the real per-household lines
                 $del = mysqli_prepare($conn, "DELETE FROM distribution_items WHERE distribution_id = ? AND date_given IS NULL");
                 mysqli_stmt_bind_param($del, 'i', $id);
                 mysqli_stmt_execute($del);
@@ -135,7 +130,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $dist) {
         mysqli_rollback($conn);
         $errors[] = errMessage($e);
     }
-    // reload display data after a failed attempt
     $rows = relQuery(
         $conn,
         "SELECT d.*, ds.disaster_number, ds.disaster_name, ds.status AS disaster_status, c.center_name, c.status AS center_status
@@ -147,7 +141,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $dist) {
     $dist = $rows[0] ?? $dist;
     $lines = ($dist && $dist['status'] === 'Approved') ? distRequestedLines($conn, $id) : [];
 }
-if (!$dist) errNotFound('relief request');   // Lab 50: a bad or old link
+if (!$dist) errNotFound('relief request');  
 ?>
 <!DOCTYPE html>
 <html lang="en">

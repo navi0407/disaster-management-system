@@ -1,5 +1,4 @@
 <?php
-// Lab 30: distribution monitoring. One row per household line that was actually given out.
 require_once 'config/db.php';
 require_once 'includes/crud.php';
 require_once 'includes/relief_helpers.php';
@@ -68,7 +67,6 @@ $rows = relQuery(
     $params
 );
 
-// the totals use the same filters, so they always match the table
 $tot = relQuery(
     $conn,
     "SELECT COUNT(*) AS line_count, COUNT(DISTINCT di.household_id) AS households,

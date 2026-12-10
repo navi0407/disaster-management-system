@@ -1,5 +1,4 @@
 <?php
-// Lab 29: beneficiary acknowledgment. Marks a household's received items as signed for.
 require_once 'config/db.php';
 require_once 'includes/errors.php';
 require_once 'includes/crud.php';
@@ -81,7 +80,7 @@ if ($dist) {
         if (!$it['signature_on_file']) $byHousehold[$k]['signed'] = false;
     }
 }
-if (!$dist) errNotFound('distribution record');   // Lab 50: a bad or old link
+if (!$dist) errNotFound('distribution record');
 ?>
 <!DOCTYPE html>
 <html lang="en">

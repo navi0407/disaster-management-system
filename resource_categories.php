@@ -12,7 +12,6 @@ $errors = [];
 $formId = 0;
 $formName = '';
 
-// ---- Delete (only when no resource uses the category) ----
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
     $id = (int) $_POST['delete_id'];
     $row = dbGetById($conn, 'resource_categories', 'category_id', $id);
@@ -29,12 +28,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_id'])) {
     }
 }
 
-// ---- Add or edit ----
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save'])) {
     $formId = (int) ($_POST['category_id'] ?? 0);
     $formName = trim($_POST['category_name'] ?? '');
 
-    $nameError = vRequired('Category name', $formName) ?: vMax('Category name', $formName, 50);   // Lab 48
+    $nameError = vRequired('Category name', $formName) ?: vMax('Category name', $formName, 50);
     if ($nameError !== '') $errors[] = $nameError;
     else {
         $dup = resQuery(
@@ -66,7 +64,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save'])) {
     }
 }
 
-// ---- Load a category into the form when Edit is clicked ----
 if (isset($_GET['edit']) && !$errors && $_SERVER['REQUEST_METHOD'] === 'GET') {
     $row = dbGetById($conn, 'resource_categories', 'category_id', (int) $_GET['edit']);
     if ($row) {
@@ -75,7 +72,6 @@ if (isset($_GET['edit']) && !$errors && $_SERVER['REQUEST_METHOD'] === 'GET') {
     }
 }
 
-// ---- List ----
 $q = trim($_GET['q'] ?? '');
 $rows = resQuery(
     $conn,

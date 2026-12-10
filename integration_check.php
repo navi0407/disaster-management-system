@@ -1,16 +1,10 @@
 <?php
-// WP13: Full Module Integration Pass.
-// Read-only. It never changes data. Each check looks for rows that break a link or a rule
-// between modules. A check passes when it finds 0 rows.
 require_once 'config/db.php';
 require_once 'includes/crud.php';
 require_once 'includes/relief_helpers.php';
 if (session_status() === PHP_SESSION_NONE) session_start();
 
-// [stage, what is checked, SQL that returns the bad rows with a "detail" column, level]
-// level "fail" = a real bug. level "warn" = worth a look, may be fine.
 $checks = [
-  // ---- 1. Disaster -> households -> residents
   [
     'Residents & households',
     'Residents whose household does not exist',
@@ -44,7 +38,6 @@ $checks = [
     'warn'
   ],
 
-  // ---- 2. Evacuees and centers
   [
     'Evacuation',
     'Evacuees pointing to a missing disaster, resident or center',
@@ -98,7 +91,6 @@ $checks = [
     'warn'
   ],
 
-  // ---- 3. Resources
   [
     'Resources',
     'Resources whose quantity_on_hand does not match their transactions',
@@ -125,7 +117,6 @@ $checks = [
     'fail'
   ],
 
-  // ---- 4. Relief stock
   [
     'Relief',
     'Relief items with negative stock (received minus given out)',
@@ -151,7 +142,6 @@ $checks = [
     'fail'
   ],
 
-  // ---- 5. Distribution flow
   [
     'Distribution',
     'Distribution lines pointing to a missing request or item',
@@ -209,7 +199,6 @@ $checks = [
     'warn'
   ],
 
-  // ---- 6. Users and audit
   [
     'Users & audit',
     'Audit log entries from a user that does not exist',
@@ -241,7 +230,6 @@ foreach ($checks as [$stage, $title, $sql, $level]) {
   $results[] = $row;
 }
 
-// How much data each module holds, so you can see the whole chain at a glance.
 $tables = [
   'disasters',
   'households',

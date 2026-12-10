@@ -14,7 +14,6 @@ if ($selectedId !== '') {
     $selectedDisaster = dbGetById($conn, 'disasters', 'disaster_id', (int) $selectedId);
 
     if ($selectedDisaster) {
-        // The actual integration: match households by barangay against the disaster's affected area
         $sql = "SELECT h.*,
                 (SELECT COUNT(*) FROM residents WHERE household_id = h.household_id) AS member_count,
                 (SELECT COUNT(*) FROM residents WHERE household_id = h.household_id AND vulnerability_type != 'None') AS vulnerable_count

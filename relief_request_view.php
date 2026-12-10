@@ -10,7 +10,6 @@ $currentUserId = relCurrentUserId();
 $id = (int) ($_GET['id'] ?? $_POST['distribution_id'] ?? 0);
 $errors = [];
 
-// Short text of the lines, used in the audit log
 function relLinesText($conn, $distId)
 {
     $rows = relQuery($conn, "SELECT ri.item_name, ri.unit, di.quantity FROM distribution_items di
@@ -19,7 +18,6 @@ function relLinesText($conn, $distId)
     return implode(', ', array_map(fn($r) => $r['item_name'] . ' x' . $r['quantity'] . ' ' . $r['unit'], $rows));
 }
 
-// ---- Approve, reject or cancel ----
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $id > 0 && isset($_POST['action'])) {
     $action = $_POST['action'];
     $reason = trim($_POST['reason'] ?? '');
@@ -31,7 +29,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $id > 0 && isset($_POST['action']))
     if (!$errors) {
         try {
             mysqli_begin_transaction($conn);
-            // lock the request so two people can't decide on it at the same time
             $rows = relQuery($conn, "SELECT * FROM relief_distributions WHERE distribution_id = ? FOR UPDATE", 'i', [$id]);
             $dist = $rows[0] ?? null;
 
@@ -50,7 +47,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $id > 0 && isset($_POST['action']))
                                           WHERE di.distribution_id = ? ORDER BY di.relief_item_id", 'i', [$id]);
                 if (!$lines) $errors[] = 'This request has no items.';
 
-                // lock each item (same order every time) so two approvals can't promise the same stock
                 foreach ($lines as $ln) relQuery($conn, "SELECT relief_item_id FROM relief_items WHERE relief_item_id = ? FOR UPDATE", 'i', [(int) $ln['relief_item_id']]);
                 foreach ($lines as $ln) {
                     $avail = relAvailable($conn, (int) $ln['relief_item_id'], $id);
@@ -90,7 +86,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $id > 0 && isset($_POST['action']))
     }
 }
 
-// ---- Load the request for display ----
 $dist = null;
 $lines = [];
 if ($id > 0) {
@@ -115,7 +110,7 @@ if ($id > 0) {
     }
 }
 $doneMessages = ['approved' => 'Request approved. The items are now reserved.', 'rejected' => 'Request rejected.', 'cancelled' => 'Request cancelled.'];
-if (!$dist) errNotFound('relief request');   // Lab 50: a bad or old link
+if (!$dist) errNotFound('relief request'); 
 ?>
 <!DOCTYPE html>
 <html lang="en">

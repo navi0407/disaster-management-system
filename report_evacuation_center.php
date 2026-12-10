@@ -1,5 +1,4 @@
 <?php
-// Lab 43: Evacuation Center Report
 require_once 'config/db.php';
 require_once 'includes/report_helpers.php';
 
@@ -7,7 +6,6 @@ $level = $_GET['level'] ?? '';
 $status = $_GET['status'] ?? '';
 $levels = ['Available', 'Nearly Full', 'Full'];
 
-// Same levels as the evacuation center monitor: under 70% Available, 70 to 99% Nearly Full, 100% Full.
 function rptCenterLevel($pct)
 {
     return $pct >= 100 ? 'Full' : ($pct >= 70 ? 'Nearly Full' : 'Available');

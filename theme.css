@@ -1,5 +1,3 @@
-/* Site palette: 60% background, 30% secondary, 10% primary accent.
-   Loaded after style.css and app_extra.css to override their base colors. */
 :root {
   --primary: #8c1d2a;
   --secondary: #6b6d70;
@@ -32,7 +30,6 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgba(140, 29, 42, 0.15);
 }
 
-/* Tables */
 .data-table th {
   background: var(--secondary);
   color: #fff;
@@ -49,7 +46,6 @@ textarea:focus {
   background: #f0eded;
 }
 
-/* Dashboard and reports */
 .kpi,
 .dash-card {
   border-left-color: #d9dadc;
@@ -95,14 +91,12 @@ textarea:focus {
   fill: #8c1d2a;
 }
 
-/* Messages */
 .error-box {
   background: #fdecea;
   color: #9b1c13;
   border-color: #d92d20;
 }
 
-/* Keep status indicators consistent with the primary color */
 .status-rejected,
 .ack-no,
 .check-fail {
@@ -113,7 +107,6 @@ textarea:focus {
 }
 
 
-/* Use the secondary color for site navigation */
 .sidebar {
   background: var(--secondary);
   color: #fff;

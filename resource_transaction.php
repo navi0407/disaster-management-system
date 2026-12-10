@@ -15,7 +15,6 @@ $qtyRaw = trim($_POST['quantity'] ?? '');
 $remarks = trim($_POST['remarks'] ?? '');
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Lab 48: shared checks (includes/validate.php)
     $errors = vCollect([
         vOneOf('Transaction type', $type, ['Receive', 'Release']),
         vExists($conn, 'resource', 'resources', 'resource_id', $selected),
@@ -27,7 +26,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $qty = (int) $qtyRaw;
         try {
             mysqli_begin_transaction($conn);
-            // lock the resource row so two releases can't take the same stock
             $lock = mysqli_prepare($conn, "SELECT * FROM resources WHERE resource_id = ? FOR UPDATE");
             mysqli_stmt_bind_param($lock, 'i', $selected);
             mysqli_stmt_execute($lock);
@@ -37,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$res) $errors[] = 'That resource does not exist.';
             elseif ($res['status'] !== 'Active') $errors[] = 'That resource is inactive.';
             else {
-                $before = resCalcQuantity($conn, $selected); // real stock from the history
+                $before = resCalcQuantity($conn, $selected);
                 if ($type === 'Release' && $qty > $before)
                     $errors[] = 'Not enough stock. Only ' . $before . ' ' . $res['unit'] . ' on hand.';
             }

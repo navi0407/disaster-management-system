@@ -6,9 +6,8 @@ require_once 'includes/list_view.php';
 
 $table = 'disaster_types';
 $idField = 'disaster_type_id';
-$currentUserId = $_SESSION['user_id'] ?? 1; // placeholder until Lab 37 (login) exists
+$currentUserId = $_SESSION['user_id'] ?? 1; 
 
-// Add a new disaster type
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['type_name'])) {
     $data = [
         'type_name'   => $_POST['type_name'],
@@ -21,7 +20,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['type_name'])) {
     exit;
 }
 
-// Toggle Active/Inactive
 if (isset($_GET['toggle'])) {
     $id = (int) $_GET['toggle'];
     $current = dbGetById($conn, $table, $idField, $id);

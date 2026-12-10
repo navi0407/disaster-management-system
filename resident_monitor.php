@@ -3,7 +3,7 @@ require_once 'config/db.php';
 require_once 'includes/crud.php';
 require_once 'includes/audit.php';
 
-$currentUserId = $_SESSION['user_id'] ?? 1; // placeholder until Lab 37 (login) exists
+$currentUserId = $_SESSION['user_id'] ?? 1;
 
 // Toggle Active/Inactive
 if (isset($_GET['toggle'])) {

@@ -4,9 +4,8 @@ require_once 'includes/crud.php';
 require_once 'includes/audit.php';
 require_once 'includes/evacuation_helpers.php';
 
-$currentUserId = $_SESSION['user_id'] ?? 1; // placeholder until Lab 37 (login) exists
+$currentUserId = $_SESSION['user_id'] ?? 1;
 
-// Lab 16: check out an evacuee
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['checkout_id'])) {
     $id = (int) $_POST['checkout_id'];
     try {
@@ -72,7 +71,6 @@ if ($vulnFilter === '1') {
 $sql .= " ORDER BY (e.status = 'Checked-in') DESC, e.date_checked_in DESC";
 $evacuees = dbQueryAll($conn, $sql, $types, $params);
 
-// Lab 17: overall totals (follow the disaster filter, if one is picked)
 $totalsSql = "SELECT COALESCE(SUM(e.status = 'Checked-in'), 0) AS sheltered,
                      COUNT(DISTINCT CASE WHEN e.status = 'Checked-in' THEN e.household_id END) AS households,
                      COALESCE(SUM(e.status = 'Checked-in' AND r.vulnerability_type != 'None'), 0) AS vulnerable,
@@ -88,7 +86,6 @@ if ($disasterFilter !== '') {
 }
 $totals = dbQueryAll($conn, $totalsSql, $totalsTypes, $totalsParams)[0];
 
-// Lab 17: totals and remaining space per center
 $centerSql = "SELECT c.center_id, c.center_name, c.capacity,
                      COUNT(e.evacuee_id) AS occupied,
                      COUNT(DISTINCT e.household_id) AS households,

@@ -1,5 +1,4 @@
 <?php
-// Lab 45: Relief Distribution Report
 require_once 'config/db.php';
 require_once 'includes/report_helpers.php';
 
@@ -8,7 +7,6 @@ $to = trim($_GET['to'] ?? '');
 $disasterId = trim($_GET['disaster_id'] ?? '');
 $centerId = trim($_GET['center_id'] ?? '');
 
-// Filter for items that were really given out (date_given is set).
 $gw = ["di.date_given IS NOT NULL"];
 $gt = '';
 $gp = [];
@@ -40,7 +38,6 @@ $gFrom = " FROM distribution_items di
            LEFT JOIN disasters ds ON ds.disaster_id = d.disaster_id
            LEFT JOIN evacuation_centers c ON c.center_id = d.center_id";
 
-// Receipts use the same dates (they are not tied to a disaster or a center).
 $rOn = '';
 $rt = '';
 $rp = [];
@@ -56,7 +53,6 @@ if ($to !== '' && rptValidDate($to)) {
 }
 
 
-// Received and distributed per item, with the stock that is left now (all time).
 $receivedByItem = [];
 foreach (
     rptQuery(

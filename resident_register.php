@@ -18,7 +18,6 @@ $vTypes = ['None' => 'None', 'PWD' => 'PWD', 'Senior' => 'Senior Citizen', 'Preg
 $errors = [];
 if ($editId && !$editing) $errors[] = 'That resident does not exist. It may have been removed.';
 
-// Form values: from the post after a failed save, from the database when editing, blank otherwise
 $fields = [
     'household_id',
     'first_name',
@@ -56,7 +55,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         vMax('Emergency contact', $f['emergency_contact'], 100),
     ]));
 
-    // Lab 50: duplicate records. Same first name, last name and birthdate is the same person.
     if (!$errors) {
         $dup = dbQueryAll(
             $conn,

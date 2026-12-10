@@ -1,15 +1,4 @@
 <?php
-// Lab 46: Disaster Response Performance Report
-//
-// How each number is worked out (these are the definitions to explain in the defense):
-//  Affected residents   Active residents whose household barangay is the disaster's affected area.
-//  Evacuation rate      affected residents who were ever checked in for that disaster / affected residents.
-//  Households sheltered households that had someone checked in for that disaster.
-//  Households served    sheltered households that received at least one released item for that disaster.
-//  Relief rate          households served / households sheltered.
-//  Unserved households  households sheltered - households served.
-//  Response time        hours from the date reported to the FIRST check-in, and to the FIRST relief release.
-//  Resource utilization units released / units received, over all resource transactions.
 require_once 'config/db.php';
 require_once 'includes/report_helpers.php';
 
@@ -90,7 +79,6 @@ foreach ($rows as $r) {
     ];
 }
 
-// Resource use is not tied to a disaster, so it is one number for the whole system.
 $tx = rptQuery(
     $conn,
     "SELECT COALESCE(SUM(CASE WHEN transaction_type = 'Receive' THEN quantity END), 0) AS rec,

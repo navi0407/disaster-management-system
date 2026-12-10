@@ -5,9 +5,8 @@ require_once 'includes/audit.php';
 require_once 'includes/list_view.php';
 require_once 'includes/status_rules.php';
 
-$currentUserId = $_SESSION['user_id'] ?? 1; // placeholder until Lab 37 (login) exists
+$currentUserId = $_SESSION['user_id'] ?? 1;
 
-// Handle a status change (Lab 6)
 $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['disaster_id'], $_POST['new_status'])) {
     $id = (int) $_POST['disaster_id'];
@@ -16,12 +15,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['disaster_id'], $_POST
     if (!$current) {
         $errors[] = 'That disaster does not exist. It may have been removed.';
     } elseif (isStatusLocked('disasters', $current['status'])) {
-        // Lab 49 rule 12: a Closed disaster is locked. Only an administrator could change it, and even then not through this list.
         $errors[] = $current['disaster_number'] . ' is Closed and locked, so its status cannot be changed.';
     } else {
         $allowed = getNextAllowedStatuses('disasters', $current['status']);
         if (!in_array($_POST['new_status'], $allowed, true)) {
-            // Lab 6: restrict invalid transitions, and now tell the user why nothing happened
             $errors[] = 'A disaster can only stay as it is or move one step forward. "' . $current['status']
                 . '" cannot jump to "' . $_POST['new_status'] . '".';
         } else {
@@ -42,7 +39,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['disaster_id'], $_POST
     }
 }
 
-// Search and filter (Lab 7)
 $query = $_GET['q'] ?? '';
 $typeFilter = $_GET['type'] ?? '';
 $severityFilter = $_GET['severity'] ?? '';

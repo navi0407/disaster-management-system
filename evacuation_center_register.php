@@ -22,7 +22,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $existing = $postId ? dbGetById($conn, 'evacuation_centers', 'center_id', $postId) : null;
     if ($postId && !$existing) $errors[] = 'That evacuation center does not exist. It may have been removed.';
 
-    // Lab 48: shared checks
     $errors = array_merge($errors, vCollect([
         vRequired('Center name', $f['center_name']) ?: vMax('Center name', $f['center_name'], 100),
         vRequired('Location', $f['location']) ?: vMax('Location', $f['location'], 150),
@@ -33,14 +32,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         vMax('Facilities', $f['facilities'], 255),
     ]));
 
-    // Business rule: capacity can't be set lower than the people really inside (counted, not the saved number)
     if (!$errors && $existing) {
         $inside = countCheckedIn($conn, $postId);
         if ((int) $f['capacity'] < $inside)
             $errors[] = 'Capacity cannot be lower than the number of people inside right now (' . $inside . ').';
     }
 
-    // Lab 50: duplicate records. Same center name in the same barangay.
     if (!$errors) {
         $dup = dbQueryAll(
             $conn,

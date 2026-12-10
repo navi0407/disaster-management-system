@@ -3,7 +3,7 @@ require_once 'config/db.php';
 require_once 'includes/crud.php';
 require_once 'includes/audit.php';
 
-$currentUserId = $_SESSION['user_id'] ?? 1; // placeholder until Lab 37 (login) exists
+$currentUserId = $_SESSION['user_id'] ?? 1; 
 
 // Toggle Active/Inactive
 if (isset($_GET['toggle'])) {
@@ -44,7 +44,6 @@ if ($params) mysqli_stmt_bind_param($stmt, $types, ...$params);
 mysqli_stmt_execute($stmt);
 $centers = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
 
-// Work out available capacity, occupancy %, and a capacity state for each center
 foreach ($centers as &$c) {
     $capacity = (int) $c['capacity'];
     $occupied = (int) $c['current_occupancy'];
@@ -60,7 +59,6 @@ foreach ($centers as &$c) {
 }
 unset($c);
 
-// Capacity-state filter is applied after the math, since the state is calculated, not stored
 if ($capacityFilter !== '') {
     $centers = array_values(array_filter($centers, fn($c) => $c['state'] === $capacityFilter));
 }

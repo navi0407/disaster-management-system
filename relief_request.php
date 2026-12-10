@@ -17,7 +17,6 @@ $items = dbGetAll($conn, 'relief_items', 'item_name');
 $itemIds = array_map(fn($i) => (int) $i['relief_item_id'], $items);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Lab 48: shared checks (includes/validate.php)
     $errors = vCollect([
         vExists($conn, 'disaster', 'disasters', 'disaster_id', $disasterId),
         vExists($conn, 'evacuation center', 'evacuation_centers', 'center_id', $centerId),

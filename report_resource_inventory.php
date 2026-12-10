@@ -1,5 +1,4 @@
 <?php
-// Lab 44: Resource Inventory Report
 require_once 'config/db.php';
 require_once 'includes/report_helpers.php';
 
@@ -10,7 +9,6 @@ $to = trim($_GET['to'] ?? '');
 $days = (isset($_GET['days']) && ctype_digit($_GET['days']) && (int) $_GET['days'] >= 1 && (int) $_GET['days'] <= 365) ? (int) $_GET['days'] : 30;
 $levels = ['In Stock', 'Low Stock', 'Out of Stock'];
 
-// Received and released are counted inside the chosen dates. Remaining is always the stock right now.
 $dateSql = '';
 $dateTypes = '';
 $dateParams = [];
@@ -40,7 +38,6 @@ $sql = "SELECT r.resource_code, r.resource_name, cat.category_name, r.unit, r.qu
                COALESCE((SELECT SUM(t.quantity) FROM resource_transactions t WHERE t.resource_id = r.resource_id AND t.transaction_type = 'Release'$dateSql), 0) AS released
         FROM resources r LEFT JOIN resource_categories cat ON cat.category_id = r.category_id$where
         ORDER BY r.resource_name";
-// the date filter appears twice in the SQL (received and released), then the category filter
 $rows = rptQuery($conn, $sql, $dateTypes . $dateTypes . $wTypes, array_merge($dateParams, $dateParams, $wParams));
 
 $today = strtotime(date('Y-m-d'));

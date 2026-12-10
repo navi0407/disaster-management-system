@@ -4,9 +4,8 @@ require_once 'includes/crud.php';
 require_once 'includes/audit.php';
 require_once 'includes/list_view.php';
 
-$currentUserId = $_SESSION['user_id'] ?? 1; // placeholder until Lab 37 (login) exists
+$currentUserId = $_SESSION['user_id'] ?? 1;
 
-// Set or change the household head
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['household_id'], $_POST['head_resident_id'])) {
     $householdId = (int) $_POST['household_id'];
     $headId = $_POST['head_resident_id'] ?: null;

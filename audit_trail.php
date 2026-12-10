@@ -1,5 +1,4 @@
 <?php
-// Lab 40: audit trail viewer. Admin only. Read only.
 require_once 'config/db.php';
 require_once 'includes/crud.php';
 

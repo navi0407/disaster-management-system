@@ -1,5 +1,3 @@
-/* Site fonts. Files are in /fonts so they work with no internet.
-   Montserrat Bold = headings, Poppins Medium = subheadings, Poppins Regular/Bold = everything else. */
 @font-face {
   font-family: "Montserrat";
   src: url("fonts/Montserrat-Bold.woff") format("woff");

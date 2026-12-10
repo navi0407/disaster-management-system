@@ -34,7 +34,6 @@ function relSummary($d)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach (['item_name', 'description', 'unit', 'min_stock_level'] as $k) $f[$k] = trim($_POST[$k] ?? '');
 
-    // Lab 48: shared checks (includes/validate.php)
     $errors = array_merge($errors, vCollect([
         vRequired('Item name', $f['item_name']) ?: vMax('Item name', $f['item_name'], 100),
         vMax('Description', $f['description'], 255),

@@ -7,12 +7,10 @@ require_once 'includes/evacuation_helpers.php';
 
 $currentUserId = $_SESSION['user_id'] ?? 1;
 
-// Only active disaster types can be picked
 $types = dbSearch($conn, 'disaster_types', ['status'], 'Active');
 $typeIds = array_map(fn($t) => (int) $t['disaster_type_id'], $types);
 $severities = ['Low', 'Moderate', 'Severe', 'Catastrophic'];
 
-// What is shown in the form (kept after a failed save so the user does not retype everything)
 $f = [
     'disaster_name'    => trim($_POST['disaster_name'] ?? ''),
     'disaster_type_id' => trim($_POST['disaster_type_id'] ?? ''),
@@ -23,7 +21,6 @@ $f = [
 
 $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Lab 48: shared checks. Lab 49 rule 1: every disaster needs a valid disaster type.
     $errors = vCollect([
         vRequired('Disaster name', $f['disaster_name']) ?: vMax('Disaster name', $f['disaster_name'], 100),
         vRequired('Disaster type', $f['disaster_type_id'])
@@ -33,7 +30,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         vDateTime('Date started', $f['date_started']) ?: vNotFuture('Date started', $f['date_started']),
     ]);
 
-    // Lab 50: duplicate records. The same name in the same area that is still open is almost surely a double entry.
     if (!$errors) {
         $dup = dbQueryAll(
             $conn,
@@ -53,11 +49,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'disaster_type_id' => (int) $f['disaster_type_id'],
                 'area_affected'    => $f['area_affected'],
                 'severity'         => $f['severity'],
-                'status'           => 'Reported', // always starts at the first step of the lifecycle
+                'status'           => 'Reported',
                 'date_started'     => $f['date_started'] !== '' ? str_replace('T', ' ', $f['date_started']) : null,
                 'date_reported'    => date('Y-m-d H:i:s'),
             ]);
-            // Human-readable disaster number built from the real id (the database also keeps it unique)
             $disasterNumber = 'DST-' . date('Y') . '-' . str_pad($newId, 4, '0', STR_PAD_LEFT);
             dbUpdate($conn, 'disasters', 'disaster_id', $newId, ['disaster_number' => $disasterNumber]);
             logAudit($conn, $currentUserId, 'Registered new disaster', 'disasters', null, $disasterNumber);

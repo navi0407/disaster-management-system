@@ -20,7 +20,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } elseif ($username === '' || $password === '') {
         $errors[] = 'Please enter your username and password.';
     } else {
-        // too many wrong passwords for this username in the last few minutes? (counted from audit_logs)
         $fails = authQuery(
             $conn,
             "SELECT COUNT(*) AS n FROM audit_logs
@@ -39,14 +38,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 [$username]
             );
             $user = $rows[0] ?? null;
-            // always run password_verify, even for an unknown username, so the timing does not reveal who exists
             $ok = password_verify($password, $user['password_hash'] ?? AUTH_DUMMY_HASH) && $user;
             if ($ok && strtolower((string) $user['status']) !== 'active') {
                 $errors[] = 'This account is inactive. Please ask an administrator.';
             } elseif ($ok && authRoleKey($user['role_name']) === '') {
                 $errors[] = 'This account has no role yet. Please ask an administrator.';
             } elseif ($ok) {
-                session_regenerate_id(true);               // new session id after login stops session fixation
+                session_regenerate_id(true);               
                 $_SESSION['user_id'] = (int) $user['user_id'];
                 $_SESSION['last_seen'] = time();
                 unset($_SESSION['csrf']);
@@ -75,7 +73,6 @@ $notes = [
     <title>Log in | Disaster Management System</title>
     <link rel="icon" type="image/png" href="logo.png">
     <style>
-        /* This page carries its own styles so it looks the same on the laptop and the hosted site. */
         @font-face {
             font-family: "Montserrat";
             src: url("fonts/Montserrat-Bold.woff") format("woff");
@@ -127,7 +124,6 @@ $notes = [
             min-height: 100vh;
         }
 
-        /* Left: the brand side */
         .brand-panel {
             position: relative;
             overflow: hidden;
@@ -222,7 +218,6 @@ $notes = [
             color: #7e8085;
         }
 
-        /* Right: the form side */
         .form-panel {
             display: flex;
             align-items: center;
@@ -231,7 +226,6 @@ $notes = [
             background: #f6f4f4;
         }
 
-        /* same off-white as the website pages */
         .form-card {
             width: 100%;
             max-width: 400px;
@@ -267,14 +261,12 @@ $notes = [
         .notice {
             background: #e6f6ee;
             border: 1px solid #b9e3cf;
-            /*border-left: 4px solid #1d9e75;*/
             color: #146b50;
         }
 
         .error {
             background: #f7e9ea;
             border: 1px solid #e6c3c6;
-            /*border-left: 4px solid #a93239;*/
             color: #8c1d2a;
         }
 

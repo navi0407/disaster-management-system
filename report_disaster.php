@@ -1,5 +1,4 @@
 <?php
-// Lab 41: Disaster Report
 require_once 'config/db.php';
 require_once 'includes/report_helpers.php';
 
@@ -29,7 +28,6 @@ if ($typeId !== '' && ctype_digit($typeId)) {
 if ($scope === 'active') $where[] = "COALESCE(d.status, '') <> 'Closed'";
 if ($scope === 'closed') $where[] = "d.status = 'Closed'";
 
-// Duration: from the start (or the report date) to the end. A disaster that is still open counts up to today.
 $rows = rptQuery(
     $conn,
     "SELECT d.disaster_id, d.disaster_number, d.disaster_name, dt.type_name, d.area_affected, d.severity, d.status,

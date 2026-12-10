@@ -1,5 +1,4 @@
 <?php
-// Lab 38: user and role management. Admin only (the guard in includes/auth.php enforces it).
 require_once 'config/db.php';
 require_once 'includes/errors.php';
 require_once 'includes/crud.php';
@@ -44,7 +43,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$errors) {
             try {
                 mysqli_begin_transaction($conn);
-                // lock the active admins so two people can't remove the last two admins at the same moment
                 $admins = authQuery($conn, "SELECT u.user_id FROM users u JOIN roles r ON r.role_id = u.role_id
                                             WHERE LOWER(r.role_name) IN ('administrator', 'admin') AND u.status = 'Active' FOR UPDATE");
                 $adminIds = array_map('intval', array_column($admins, 'user_id'));
@@ -77,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$errors && !dbGetById($conn, 'users', 'user_id', $uid)) $errors[] = 'That user does not exist.';
         if (!$errors) {
             dbUpdate($conn, 'users', 'user_id', $uid, ['password_hash' => password_hash($password, PASSWORD_BCRYPT)]);
-            logAudit($conn, $me['id'], 'Reset user password', 'users', null, null, 'USR-' . $uid);  // the password itself is never logged
+            logAudit($conn, $me['id'], 'Reset user password', 'users', null, null, 'USR-' . $uid); 
             header('Location: users.php?done=reset');
             exit;
         }

@@ -7,7 +7,6 @@ if (session_status() === PHP_SESSION_NONE) session_start();
 $currentUserId = resCurrentUserId();
 $errors = [];
 
-// ---- Toggle Active / Inactive ----
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['toggle_id'])) {
     $row = dbGetById($conn, 'resources', 'resource_id', (int) $_POST['toggle_id']);
     if ($row) {
@@ -19,7 +18,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['toggle_id'])) {
     exit;
 }
 
-// ---- Recount every resource from its transactions ----
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['recount_all'])) {
     $fixed = 0;
     foreach (dbGetAll($conn, 'resources') as $r) {
@@ -33,7 +31,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['recount_all'])) {
     exit;
 }
 
-// ---- Filters ----
 $q = trim($_GET['q'] ?? '');
 $categoryId = trim($_GET['category_id'] ?? '');
 $status = $_GET['status'] ?? '';

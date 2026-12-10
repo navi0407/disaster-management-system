@@ -1,15 +1,11 @@
 <?php
-// WP17 (Lab 49): the 12 business rules in one place.
-// For each rule this page shows (1) where the system enforces it and (2) a live check of your real data.
-// It is read-only. It never changes anything. Admin only (the page name is not in the permission list, so it counts as admin).
+
 require_once 'config/db.php';
 require_once 'includes/errors.php';
 require_once 'includes/crud.php';
 require_once 'includes/relief_helpers.php';
 if (session_status() === PHP_SESSION_NONE) session_start();
 
-// Each rule: number, text, where it is enforced, and live checks.
-// A live check is [label, SQL returning bad rows with a "detail" column, level]. 0 rows = pass.
 $rules = [
     [
         1,
@@ -152,13 +148,13 @@ $rules = [
         'Expired relief items cannot be distributed.',
         'Receipt form refuses stock that is already expired. Request, Approve and Release pages count only stock that is not expired (oldest stock is assumed to leave first).',
         []
-    ],   // checked in PHP below, because it uses the helper functions
+    ],   
     [
         11,
         'Only authorized personnel can adjust inventory.',
         'Role permissions (WP14): only Administrator and Resource Officer can change resources, and only Administrator and Relief Officer can change relief stock. Everyone else is blocked, and every blocked try is written to the audit trail.',
         []
-    ],   // checked in PHP below
+    ],   
     [
         12,
         'Closed disaster records cannot be modified by ordinary users.',
@@ -181,7 +177,6 @@ $rules = [
     ],
 ];
 
-// Runs one SQL check and returns [count, sample list, error text].
 function brRun($conn, $sql)
 {
     try {
@@ -194,7 +189,6 @@ function brRun($conn, $sql)
     }
 }
 
-// results[ruleNumber] = list of [label, level, count, sample, error]
 $results = [];
 foreach ($rules as [$no, $text, $how, $checks]) {
     foreach ($checks as [$label, $sql, $level]) {
@@ -203,8 +197,6 @@ foreach ($rules as [$no, $text, $how, $checks]) {
     }
 }
 
-// Rule 10: expired stock still on the shelf. It is not a break of the rule (it cannot be given out),
-// but the officer should know it is there.
 $expiredRows = [];
 foreach (dbGetAll($conn, 'relief_items', 'item_name') as $it) {
     $left = relExpired($conn, (int) $it['relief_item_id']);
@@ -212,7 +204,6 @@ foreach (dbGetAll($conn, 'relief_items', 'item_name') as $it) {
 }
 $results[10][] = ['Expired stock still on the shelf (blocked from release)', 'warn', count($expiredRows), $expiredRows, ''];
 
-// Rule 11: show who may adjust inventory, and how many blocked attempts were logged in the last 30 days.
 $adjusters = [];
 $deniedCount = 0;
 try {
