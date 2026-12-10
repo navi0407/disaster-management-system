@@ -1,9 +1,4 @@
 <?php
-// WP12 helpers. Names start with "dist" so they never clash with the rel* helpers.
-// Needs includes/relief_helpers.php (relQuery, relEsc, relStock, ...).
-
-// Households that are sheltered right now at a center for a disaster.
-// One row per household, with its head resident (the person who receives the items).
 function distBeneficiaries($conn, $disasterId, $centerId)
 {
     return relQuery(
@@ -22,7 +17,6 @@ function distBeneficiaries($conn, $disasterId, $centerId)
     );
 }
 
-// The lines that were asked for in the request (no household yet, nothing given yet).
 function distRequestedLines($conn, $distId)
 {
     return relQuery(
@@ -37,7 +31,6 @@ function distRequestedLines($conn, $distId)
     );
 }
 
-// Splits $total into $parts whole numbers as evenly as possible (the first ones get the extra).
 function distEvenSplit($total, $parts)
 {
     if ($parts <= 0) return [];

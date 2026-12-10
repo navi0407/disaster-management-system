@@ -162,7 +162,7 @@ if (!$dist) errNotFound('relief request');   // Lab 50: a bad or old link
     <?php include 'includes/header.php'; ?>
     <main class="wide">
         <h1>Release Relief Items</h1>
-        <p><a href="relief_request_monitor.php">&larr; Back to requests</a></p>
+        <p><a href="relief_request_monitor.php">Back to requests</a></p>
         <?php foreach ($errors as $err): ?><div class="error-box"><?= relEsc($err) ?></div><?php endforeach; ?>
 
         <?php if (!$dist): ?>

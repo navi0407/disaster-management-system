@@ -1,11 +1,4 @@
 <?php
-// WP17 (Lab 49): small reusable rule checks you can call from any page.
-// Each function returns an error message, or '' when the rule is satisfied.
-// That is the same style as includes/validate.php, so you can drop them into vCollect([...]).
-
-// Rule 12: a Closed disaster cannot be changed by ordinary users. Only an Administrator may.
-//   Use it on the disaster edit page and on anything that changes data under a disaster:
-//     $errors = vCollect([ ruleDisasterOpen($conn, $disasterId) ]);
 function ruleDisasterOpen($conn, $disasterId)
 {
     $stmt = mysqli_prepare($conn, "SELECT status FROM disasters WHERE disaster_id = ?");
@@ -19,8 +12,6 @@ function ruleDisasterOpen($conn, $disasterId)
     return '';
 }
 
-// Rule 5: a center cannot take more people than its capacity unless the user is allowed to override.
-//   $adding = how many people are being checked in (usually 1).
 function ruleCenterHasRoom($conn, $centerId, $adding = 1, $override = false)
 {
     $stmt = mysqli_prepare($conn, "SELECT center_name, capacity,
@@ -36,7 +27,6 @@ function ruleCenterHasRoom($conn, $centerId, $adding = 1, $override = false)
     return '';
 }
 
-// Rule 3: a resident cannot be checked in at two places at once.
 function ruleResidentNotCheckedIn($conn, $residentId)
 {
     $stmt = mysqli_prepare($conn, "SELECT c.center_name FROM evacuees e JOIN evacuation_centers c ON c.center_id = e.center_id

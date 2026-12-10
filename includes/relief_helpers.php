@@ -1,8 +1,4 @@
 <?php
-// WP10 helpers: shared by the relief pages.
-// Names start with "rel" so they never clash with the WP8 or WP9 helpers.
-
-// Picks style.css next to the pages (hosted site) or assets/css/style.css (laptop).
 function relCssPath()
 {
     return file_exists(__DIR__ . '/../style.css') ? 'style.css' : 'assets/css/style.css';
@@ -18,7 +14,6 @@ function relCurrentUserId()
     return (int) ($_SESSION['user_id'] ?? 1);
 }
 
-// Runs a prepared SELECT and returns all rows.
 function relQuery($conn, $sql, $types = '', $params = [])
 {
     $stmt = mysqli_prepare($conn, $sql);
@@ -29,9 +24,6 @@ function relQuery($conn, $sql, $types = '', $params = [])
     return $rows;
 }
 
-// Stock is calculated, not stored: everything received minus everything actually given out.
-// A requested or approved line in distribution_items has no date_given yet, so it does not
-// reduce stock until WP12 releases it.
 function relStock($conn, $itemId)
 {
     $rows = relQuery(
@@ -45,10 +37,6 @@ function relStock($conn, $itemId)
     return (int) $rows[0]['stock'];
 }
 
-// WP17 (rule 10): expired items cannot be given out.
-// Stock is not tracked per delivery, so we assume the oldest items leave first (first in, first out).
-// So the quantity still sitting on the shelf that has expired is:
-//   everything received that already expired, minus everything already given out (never below 0).
 function relExpired($conn, $itemId)
 {
     $rows = relQuery(
@@ -64,13 +52,11 @@ function relExpired($conn, $itemId)
     return max(0, (int) $rows[0]['expired_left']);
 }
 
-// Stock that is allowed to be given out: physical stock minus expired stock.
 function relUsable($conn, $itemId)
 {
     return relStock($conn, $itemId) - relExpired($conn, $itemId);
 }
 
-// Out of Stock at 0, Low Stock at or below the minimum, otherwise In Stock.
 function relStockLevel($qty, $min)
 {
     $qty = (int) $qty;
@@ -87,7 +73,6 @@ function relStockClass($level)
     return 'stock-in';
 }
 
-// RCP-2026-0001, RCP-2026-0002, ... (the number restarts each year)
 function relGenerateReceiptNumber($conn)
 {
     $prefix = 'RCP-' . date('Y') . '-';
@@ -107,7 +92,6 @@ function relValidDate($value)
     return $d && $d->format('Y-m-d') === $value;
 }
 
-// Quantity promised to Approved requests that are not released yet.
 function relReserved($conn, $itemId, $excludeDistId = 0)
 {
     $rows = relQuery(
@@ -122,13 +106,11 @@ function relReserved($conn, $itemId, $excludeDistId = 0)
     return (int) $rows[0]['total'];
 }
 
-// What is really free to promise: usable (not expired) stock minus what is already reserved.
 function relAvailable($conn, $itemId, $excludeDistId = 0)
 {
     return relUsable($conn, $itemId) - relReserved($conn, $itemId, $excludeDistId);
 }
 
-// RDR-2026-0001, RDR-2026-0002, ... (relief distribution request numbers)
 function relGenerateRequestNumber($conn)
 {
     $prefix = 'RDR-' . date('Y') . '-';

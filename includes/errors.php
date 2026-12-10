@@ -1,16 +1,4 @@
 <?php
-// WP17 (Lab 50): one place that turns errors into clear, friendly messages.
-//
-// Load it as the FIRST thing in config/db.php, before the database connection, so that
-// even a failed connection shows a friendly page instead of raw PHP text.
-//
-// What it does:
-//  1. Hides raw PHP errors from the screen and writes them to logs/app_error.log instead.
-//  2. Catches anything nobody else caught and shows a friendly page with a short reference code.
-//  3. Gives pages errMessage($e), which turns a database error into plain words
-//     (duplicate record, record in use, too long, and so on).
-//
-// Set ERR_DEBUG to true in config/db.php (before this file is loaded) only while you are fixing a bug.
 
 if (!defined('ERR_DEBUG')) define('ERR_DEBUG', false);
 
@@ -24,13 +12,11 @@ function errCssPath()
     return file_exists(__DIR__ . '/../style.css') ? 'style.css' : 'assets/css/style.css';
 }
 
-// A short code the user can read out, so you can find the same error in the log.
 function errReference()
 {
     return 'ERR-' . date('Ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(3)), 0, 4));
 }
 
-// Writes one line to logs/app_error.log (falls back to PHP's own log if the folder is not writable).
 function errLog($ref, $e)
 {
     $who = $GLOBALS['AUTH_USER']['username'] ?? '-';
@@ -49,8 +35,6 @@ function errLog($ref, $e)
     }
 }
 
-// Turns a database error into words a normal person understands.
-// $e->getCode() holds the MySQL/MariaDB error number.
 function errFriendlyDb($e)
 {
     $code = (int) $e->getCode();
@@ -70,9 +54,6 @@ function errFriendlyDb($e)
     return '';
 }
 
-// For pages that catch an exception themselves:
-//   catch (Throwable $e) { mysqli_rollback($conn); $errors[] = errMessage($e); }
-// It logs the real error and returns a message that is safe to show.
 function errMessage($e, $fallback = 'Something went wrong.')
 {
     $ref = errReference();
@@ -82,7 +63,6 @@ function errMessage($e, $fallback = 'Something went wrong.')
     return $text . ' Nothing was changed. (Reference ' . $ref . ')';
 }
 
-// A full friendly page. Used for errors that stop the page.
 function errPage($title, $message, $status = 500, $ref = '', $details = '')
 {
     if (!headers_sent()) {
@@ -103,8 +83,6 @@ function errPage($title, $message, $status = 500, $ref = '', $details = '')
     exit;
 }
 
-// For a record that was asked for but is not there (a bad or old link).
-//   if (!$row) errNotFound('relief request');
 function errNotFound($what = 'record')
 {
     errPage('Not found', 'That ' . $what . ' does not exist. It may have been removed, or the link is wrong.', 404);

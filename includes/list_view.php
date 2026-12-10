@@ -1,14 +1,5 @@
 <?php
 
-/**
- * Generic search box + table renderer — reusable across every module's
- * "search and monitoring" page.
- *
- * Usage:
- *   renderSearchBox($_GET['q'] ?? '');
- *   renderTable(['ID', 'Type Name', 'Description'], $rows);
- */
-
 function renderSearchBox($currentQuery = '')
 {
     echo '<form method="get" class="search-box">';

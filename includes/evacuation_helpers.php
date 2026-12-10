@@ -1,16 +1,5 @@
 <?php
 
-/**
- * Helpers for the evacuee module.
- * Requires $conn (a mysqli connection) to already exist.
- */
-
-/**
- * Runs any SELECT with optional parameters and returns every row.
- * Handy when a page builds its query piece by piece based on filters.
- *
- * Usage: dbQueryAll($conn, "SELECT * FROM evacuees WHERE status = ?", 's', ['Checked-in']);
- */
 function dbQueryAll($conn, $sql, $types = '', $params = [])
 {
     $stmt = mysqli_prepare($conn, $sql);
@@ -21,7 +10,6 @@ function dbQueryAll($conn, $sql, $types = '', $params = [])
     return $rows;
 }
 
-/** How many people are really checked in at a center right now (counted, not cached). */
 function countCheckedIn($conn, $centerId)
 {
     $rows = dbQueryAll(
@@ -33,11 +21,6 @@ function countCheckedIn($conn, $centerId)
     return (int) $rows[0]['total'];
 }
 
-/**
- * Re-counts the people checked in and saves that number as the center's current_occupancy.
- * Recounting (instead of adding 1 or subtracting 1) means the cached number can never drift.
- * Call this after every check-in and check-out.
- */
 function syncCenterOccupancy($conn, $centerId)
 {
     $sql = "UPDATE evacuation_centers
@@ -49,7 +32,6 @@ function syncCenterOccupancy($conn, $centerId)
     mysqli_stmt_close($stmt);
 }
 
-/** Returns the resident's current checked-in stay (with the center name), or null if they have none. */
 function getActiveStay($conn, $residentId)
 {
     $rows = dbQueryAll(

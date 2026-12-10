@@ -130,7 +130,7 @@ if (!$dist) errNotFound('relief request');   // Lab 50: a bad or old link
     <?php include 'includes/header.php'; ?>
     <main>
         <h1>Relief Request</h1>
-        <p><a href="relief_request_monitor.php">&larr; Back to requests</a></p>
+        <p><a href="relief_request_monitor.php">Back to requests</a></p>
 
         <?php if (isset($_GET['done'], $doneMessages[$_GET['done']])): ?><div class="success-box"><?= relEsc($doneMessages[$_GET['done']]) ?></div><?php endif; ?>
         <?php foreach ($errors as $err): ?><div class="error-box"><?= relEsc($err) ?></div><?php endforeach; ?>
@@ -215,7 +215,7 @@ if (!$dist) errNotFound('relief request');   // Lab 50: a bad or old link
             </table>
 
             <?php if ($dist['status'] === 'Approved'): ?>
-                <p style="margin-top:16px"><a href="relief_release.php?id=<?= (int) $id ?>"><strong>Release items &rarr;</strong></a></p>
+                <p style="margin-top:16px"><a href="relief_release.php?id=<?= (int) $id ?>"><strong>Release items</strong></a></p>
             <?php elseif ($dist['status'] === 'Released'): ?>
                 <p style="margin-top:16px"><a href="relief_acknowledge.php?id=<?= (int) $id ?>">Beneficiary acknowledgment &rarr;</a></p>
             <?php endif; ?>

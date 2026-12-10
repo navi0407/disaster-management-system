@@ -1,16 +1,5 @@
 <?php
-// WP17 (Lab 48): shared form checks, so every form says the same thing the same way.
-//
-// Each check returns an error message (a string) or '' when the value is fine.
-// A page collects them like this:
-//
-//   $errors = vCollect([
-//       vRequired('Item name', $name) ?: vMax('Item name', $name, 100),
-//       vWholeNumber('Quantity', $qty, 1, 1000000),
-//       vDate('Date received', $date),
-//   ]);
-//
-// The "?:" means: use the first message, and only check the second thing if the first passed.
+
 
 function vCollect($messages)
 {
@@ -32,7 +21,6 @@ function vMin($label, $value, $min)
     return mb_strlen(trim((string) $value)) < $min ? "$label must be at least $min characters." : '';
 }
 
-// Whole number between $min and $max. Rejects letters, decimals, negatives and blanks.
 function vWholeNumber($label, $value, $min = 0, $max = 1000000)
 {
     $v = trim((string) $value);
@@ -42,7 +30,6 @@ function vWholeNumber($label, $value, $min = 0, $max = 1000000)
     return '';
 }
 
-// A real calendar date written as YYYY-MM-DD (2026-02-31 is rejected).
 function vValidDate($value)
 {
     $d = DateTime::createFromFormat('Y-m-d', (string) $value);
@@ -56,7 +43,6 @@ function vDate($label, $value, $required = false)
     return vValidDate($v) ? '' : "$label is not a valid date.";
 }
 
-// For a datetime-local box ("2026-11-21T08:30") or a full "2026-11-21 08:30:00".
 function vDateTime($label, $value, $required = false)
 {
     $v = trim((string) $value);
@@ -69,7 +55,6 @@ function vDateTime($label, $value, $required = false)
     return "$label is not a valid date and time.";
 }
 
-// The end must not come before the start. Both can be dates or datetimes; blank end is fine.
 function vNotBefore($labelEnd, $end, $labelStart, $start)
 {
     if (trim((string) $end) === '' || trim((string) $start) === '') return '';
@@ -91,13 +76,11 @@ function vNotPast($label, $value)
     return substr(str_replace('T', ' ', $v), 0, 10) < date('Y-m-d') ? "$label cannot be in the past." : '';
 }
 
-// The value must be one of the allowed choices (stops a forged dropdown value).
 function vOneOf($label, $value, array $allowed)
 {
     return in_array($value, $allowed, true) ? '' : "$label has an invalid choice.";
 }
 
-// Philippine style numbers: 09171234567, +639171234567, or a landline like 078-123-4567. Blank is fine.
 function vPhone($label, $value)
 {
     $v = trim((string) $value);
@@ -107,7 +90,6 @@ function vPhone($label, $value)
     return '';
 }
 
-// Letters, spaces, dots, hyphens and apostrophes (Dela Cruz, Ma. Luisa, O'Brien).
 function vPersonName($label, $value, $max = 50)
 {
     $v = trim((string) $value);
@@ -117,7 +99,6 @@ function vPersonName($label, $value, $max = 50)
     return '';
 }
 
-// A record id from a dropdown must point to a row that exists.
 function vExists($conn, $label, $table, $idField, $id)
 {
     $allowed = [

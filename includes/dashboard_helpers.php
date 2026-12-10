@@ -1,10 +1,5 @@
 <?php
-// WP16 helpers for the dashboard. Names start with "dash".
-// Needs includes/report_helpers.php (rptQuery, rptEsc, rptIn, rptPct).
-// There is no chart library on purpose: the charts are plain HTML and SVG drawn by PHP,
-// so they work offline, print cleanly, and nothing can fail to download during the defense.
 
-// A KPI card that links to the page with the full detail.
 function dashCard($label, $value, $sub, $href, $tone = '')
 {
     return '<a class="dash-card ' . rptEsc($tone) . '" href="' . rptEsc($href) . '">'
@@ -13,7 +8,6 @@ function dashCard($label, $value, $sub, $href, $tone = '')
         . '<span class="dash-sub">' . rptEsc($sub) . '</span></a>';
 }
 
-// Horizontal bars. rows: [label, number, text shown at the end, color class]
 function dashBars($title, $rows, $href = '', $empty = 'Nothing to show yet.')
 {
     $max = 0;
@@ -30,7 +24,6 @@ function dashBars($title, $rows, $href = '', $empty = 'Nothing to show yet.')
     return $h . '</section>';
 }
 
-// Two bars per row (for example received and distributed). rows: [label, a, b, text]
 function dashDualBars($title, $rows, $nameA, $nameB, $href = '', $empty = 'Nothing to show yet.')
 {
     $max = 0;
@@ -50,7 +43,6 @@ function dashDualBars($title, $rows, $nameA, $nameB, $href = '', $empty = 'Nothi
     return $h . '</section>';
 }
 
-// Line chart in SVG. labels: month names, values: counts (same length).
 function dashLine($title, $labels, $values, $href = '')
 {
     $n = count($values);
@@ -96,12 +88,10 @@ function dashStockClass($qty, $min)
     return $qty <= 0 ? 'c-bad' : ($qty <= $min ? 'c-warn' : 'c-ok');
 }
 
-// Reads everything the dashboard shows. The definitions are the same as in the reports (WP15).
 function dashData($conn)
 {
     $d = [];
 
-    // Disasters
     $d['active_disasters'] = (int) (rptQuery($conn, "SELECT COUNT(*) AS n FROM disasters WHERE COALESCE(status, '') <> 'Closed'")[0]['n'] ?? 0);
     $d['total_disasters'] = (int) (rptQuery($conn, "SELECT COUNT(*) AS n FROM disasters")[0]['n'] ?? 0);
     $d['by_type'] = rptQuery(
@@ -112,7 +102,6 @@ function dashData($conn)
          GROUP BY label ORDER BY n DESC, label"
     );
 
-    // Monthly trend: the last 12 months, months with no disaster count as 0.
     $months = [];
     $labels = [];
     for ($i = 11; $i >= 0; $i--) {
@@ -132,7 +121,6 @@ function dashData($conn)
     $d['trend_labels'] = $labels;
     $d['trend_values'] = array_values($months);
 
-    // Affected residents: Active residents living in the area of a disaster that is not Closed (same rule as report 42).
     $hh = array_map('intval', array_column(rptQuery(
         $conn,
         "SELECT DISTINCT h.household_id FROM households h JOIN disasters d ON TRIM(h.barangay) = TRIM(d.area_affected)
@@ -163,13 +151,11 @@ function dashData($conn)
          WHERE c.status = 'Active' GROUP BY c.center_id, c.center_name ORDER BY n DESC, c.center_name LIMIT 12"
     );
 
-    // Resources
     $d['resources'] = rptQuery(
         $conn,
         "SELECT resource_name, unit, quantity_on_hand, min_stock_level FROM resources ORDER BY resource_name"
     );
 
-    // Relief: received and really given out (date_given is set), per item.
     $d['relief_items'] = rptQuery(
         $conn,
         "SELECT i.item_name, i.unit,
@@ -180,7 +166,6 @@ function dashData($conn)
     $d['releases'] = (int) (rptQuery($conn, "SELECT COUNT(*) AS n FROM relief_distributions WHERE status = 'Released'")[0]['n'] ?? 0);
     $d['hh_served_all'] = (int) (rptQuery($conn, "SELECT COUNT(DISTINCT household_id) AS n FROM distribution_items WHERE date_given IS NOT NULL AND household_id IS NOT NULL")[0]['n'] ?? 0);
 
-    // Unserved beneficiaries: same definition as report 46 (all disasters).
     $u = rptQuery(
         $conn,
         "SELECT

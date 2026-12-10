@@ -1,8 +1,5 @@
 <?php
-// WP9 helpers: shared by all the resource pages.
-// Names start with "res" so they never clash with the WP8 helpers.
 
-// Picks style.css next to the pages (hosted site) or assets/css/style.css (laptop).
 function resCssPath()
 {
     return file_exists(__DIR__ . '/../style.css') ? 'style.css' : 'assets/css/style.css';
@@ -18,7 +15,6 @@ function resCurrentUserId()
     return (int) ($_SESSION['user_id'] ?? 1);
 }
 
-// Runs a prepared SELECT and returns all rows.
 function resQuery($conn, $sql, $types = '', $params = [])
 {
     $stmt = mysqli_prepare($conn, $sql);
@@ -29,7 +25,6 @@ function resQuery($conn, $sql, $types = '', $params = [])
     return $rows;
 }
 
-// The true stock: every Receive adds, every Release subtracts.
 function resCalcQuantity($conn, $resourceId)
 {
     $rows = resQuery(
@@ -44,7 +39,6 @@ function resCalcQuantity($conn, $resourceId)
     return (int) $rows[0]['total'];
 }
 
-// Recounts from the transactions and saves it in resources.quantity_on_hand.
 function recountQuantity($conn, $resourceId)
 {
     $qty = resCalcQuantity($conn, $resourceId);
@@ -55,7 +49,6 @@ function recountQuantity($conn, $resourceId)
     return $qty;
 }
 
-// Out of Stock at 0, Low Stock at or below the minimum, otherwise In Stock.
 function getStockLevel($qty, $min)
 {
     $qty = (int) $qty;
@@ -72,7 +65,6 @@ function stockClass($level)
     return 'stock-in';
 }
 
-// RES-0001, RES-0002, ...
 function generateResourceCode($conn)
 {
     $rows = resQuery(

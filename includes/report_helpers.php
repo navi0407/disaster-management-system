@@ -1,7 +1,5 @@
 <?php
-// WP15 helpers shared by the six reports. Names start with "rpt" so they never clash with other helpers.
-// Every report builds its numbers first (KPI cards + tables), then rptPage() shows them as a web page
-// or as a CSV file. One set of numbers, two outputs, so the page and the CSV can never disagree.
+
 
 $GLOBALS['RPT_ERRORS'] = [];
 
@@ -15,7 +13,6 @@ function rptCssPath()
     return file_exists(__DIR__ . '/../style.css') ? 'style.css' : 'assets/css/style.css';
 }
 
-// Runs a prepared SELECT. If it fails, the message is shown on the report instead of a blank page.
 function rptQuery($conn, $sql, $types = '', $params = [])
 {
     try {
@@ -37,14 +34,12 @@ function rptValidDate($v)
     return $d && $d->format('Y-m-d') === $v;
 }
 
-// Builds "?,?,?" for an IN (...) list. Returns [placeholders, types, params].
 function rptIn($ids)
 {
     $ids = array_values(array_map('intval', $ids));
     return [implode(',', array_fill(0, count($ids), '?')), str_repeat('i', count($ids)), $ids];
 }
 
-// part / whole as a percent with 1 decimal, or null when the whole is 0 (a rate of nothing is not 0%).
 function rptPct($part, $whole)
 {
     return $whole > 0 ? round($part / $whole * 100, 1) : null;
@@ -63,7 +58,6 @@ function rptDay($v)
     return $v ? substr((string) $v, 0, 10) : '';
 }
 
-// Hours between two date-times, never negative. Null when either is missing.
 function rptHours($from, $to)
 {
     if (!$from || !$to) return null;
@@ -79,14 +73,12 @@ function rptHoursText($h)
     return $h >= 48 ? rptFmt(round($h / 24, 1)) . ' days' : rptFmt($h) . ' hours';
 }
 
-// SQL condition: the resident counts as vulnerable (any vulnerability type except none).
 function rptVulnSql($alias = 'r')
 {
     return "($alias.vulnerability_type IS NOT NULL AND TRIM($alias.vulnerability_type) <> ''
              AND LOWER(TRIM($alias.vulnerability_type)) NOT IN ('none', 'n/a', 'na', 'not applicable'))";
 }
 
-// Count rows by one field. Returns label => [total, active, closed] (Closed is the disaster status).
 function rptCountBy($rows, $field, $empty = '(not set)')
 {
     $out = [];
@@ -115,7 +107,6 @@ function rptDates($from, $to, $fromTitle = 'From date', $toTitle = 'To date')
         . '<input type="date" name="to" value="' . rptEsc($to) . '" title="' . rptEsc($toTitle) . '">';
 }
 
-// A CSV cell that starts with = + - @ could run as a formula when opened in Excel, so it gets a ' in front.
 function rptCsvCell($v)
 {
     $v = (string) ($v ?? '');
@@ -127,7 +118,7 @@ function rptSendCsv($file, $title, $kpis, $sections)
     header('Content-Type: text/csv; charset=UTF-8');
     header('Content-Disposition: attachment; filename="' . $file . '_' . date('Y-m-d') . '.csv"');
     $out = fopen('php://output', 'w');
-    fwrite($out, "\xEF\xBB\xBF");                       // makes Excel read accents correctly
+    fwrite($out, "\xEF\xBB\xBF");                       
     fputcsv($out, [$title]);
     fputcsv($out, ['Generated', date('Y-m-d H:i')]);
     fputcsv($out, []);
@@ -142,8 +133,6 @@ function rptSendCsv($file, $title, $kpis, $sections)
     exit;
 }
 
-// cfg: title, intro, filters (html for the inside of the filter form), kpis [[label, value]],
-//      sections [['title','headers','rows','note']], csv (file name), notes [text]
 function rptPage($cfg)
 {
     $kpis = $cfg['kpis'] ?? [];

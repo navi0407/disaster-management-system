@@ -1,25 +1,12 @@
 <?php
 
-/**
- * Generic CRUD engine — reusable across every module.
- * Requires $conn (a mysqli connection) to already exist, e.g. via require 'config/db.php'.
- *
- * Usage examples:
- *   dbInsert($conn, 'disaster_types', ['type_name' => 'Typhoon', 'description' => '...']);
- *   dbUpdate($conn, 'disaster_types', 'disaster_type_id', 5, ['type_name' => 'Flood']);
- *   dbDelete($conn, 'disaster_types', 'disaster_type_id', 5);
- *   dbGetAll($conn, 'disaster_types', 'type_name');
- *   dbGetById($conn, 'disaster_types', 'disaster_type_id', 5);
- *   dbSearch($conn, 'disaster_types', ['type_name', 'description'], 'flood');
- */
-
 function dbInsert($conn, $table, $data)
 {
     $fields = array_keys($data);
     $placeholders = implode(',', array_fill(0, count($fields), '?'));
     $sql = "INSERT INTO $table (" . implode(',', $fields) . ") VALUES ($placeholders)";
     $stmt = mysqli_prepare($conn, $sql);
-    $types = str_repeat('s', count($fields)); // MySQL casts strings to the right column type automatically
+    $types = str_repeat('s', count($fields));
     mysqli_stmt_bind_param($stmt, $types, ...array_values($data));
     mysqli_stmt_execute($stmt);
     $insertId = mysqli_insert_id($conn);

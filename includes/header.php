@@ -3,8 +3,7 @@
 <link rel="stylesheet" href="theme.css?v=10">
 <link rel="icon" type="image/png" href="logo.png">
 <?php
-// Side navigation. Each link lists the page-name prefixes that belong to it, so the right link lights up
-// on its register, edit and detail pages too. Pages that only an administrator can open are listed only for an administrator.
+
 $navUser = function_exists('authUser') ? authUser() : null;
 $navIsAdmin = function_exists('authIsAdmin') && authIsAdmin();
 $navSections = [

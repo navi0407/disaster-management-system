@@ -1,4 +1,3 @@
-/* ===== Base ===== */
 :root {
   --blue: #22384d;
   --blue-dark: #162736;
@@ -24,7 +23,6 @@ body {
   color: var(--text);
 }
 
-/* ===== Header and menu ===== */
 .site-header {
   background: var(--blue);
   color: white;
@@ -52,7 +50,6 @@ body {
   background: rgba(255, 255, 255, 0.18);
 }
 
-/* ===== Page area ===== */
 main {
   padding: 24px;
   max-width: 1000px;
@@ -85,7 +82,6 @@ main a:hover {
   border-top: 1px solid var(--border);
 }
 
-/* ===== Forms ===== */
 form label {
   display: block;
   margin-top: 12px;
@@ -127,7 +123,6 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgba(34, 56, 77, 0.15);
 }
 
-/* ===== Buttons ===== */
 button,
 input[type="submit"] {
   background: var(--blue);
@@ -154,7 +149,6 @@ input[type="submit"]:hover {
   color: white;
 }
 
-/* ===== Search and filters ===== */
 .filter-bar,
 .search-box {
   display: flex;
@@ -178,7 +172,6 @@ input[type="submit"]:hover {
   min-width: 260px;
 }
 
-/* ===== Tables ===== */
 .data-table {
   border-collapse: collapse;
   width: 100%;
@@ -219,12 +212,11 @@ input[type="submit"]:hover {
   align-items: center;
 }
 
-/* ===== Messages ===== */
 .error-box {
   background: #fde8e8;
   color: #a33;
   border: 1px solid #a33;
-  border-left-width: 5px; 
+  /*border-left-width: 5px; */
   border-radius: 4px;
   padding: 10px 12px;
   margin: 10px 0;
@@ -233,7 +225,7 @@ input[type="submit"]:hover {
   background: #e6f7ee;
   color: #1d7a5a;
   border: 1px solid var(--green);
-  border-left-width: 5px;
+  /*border-left-width: 5px;*/
   border-radius: 4px;
   padding: 10px 12px;
   margin: 10px 0;
@@ -279,7 +271,6 @@ input[type="submit"]:hover {
   color: var(--accent);
 }
 
-/* ===== Evacuation centers ===== */
 .occupancy-bar {
   background: #e5e7eb;
   border-radius: 4px;
@@ -313,7 +304,6 @@ input[type="submit"]:hover {
   font-weight: bold;
 }
 
-/* ===== Resources ===== */
 .stock-in {
   color: var(--green);
   font-weight: bold;
@@ -343,7 +333,6 @@ input[type="submit"]:hover {
   font-weight: bold;
 }
 
-/* ===== Small screens ===== */
 @media (max-width: 700px) {
   main {
     padding: 16px;
@@ -359,7 +348,6 @@ input[type="submit"]:hover {
   }
 }
 
-/* WP11 */
 .status-requested {
   color: var(--amber);
   font-weight: bold;
@@ -380,7 +368,6 @@ input[type="submit"]:hover {
   font-weight: bold;
 }
 
-/* WP12 */
 .ack-yes {
   color: var(--green);
   font-weight: bold;
@@ -393,7 +380,6 @@ input[type="submit"]:hover {
   width: 80px;
 }
 
-/* WP13 */
 .check-pass {
   color: var(--green);
   font-weight: bold;
@@ -407,7 +393,6 @@ input[type="submit"]:hover {
   font-weight: bold;
 }
 
-/* WP14 */
 .user-box {
   text-align: right;
   font-size: 14px;
@@ -421,7 +406,6 @@ input[type="submit"]:hover {
   text-decoration: underline;
 }
 
-/* WP15 */
 .kpi-grid {
   display: flex;
   flex-wrap: wrap;
@@ -499,7 +483,6 @@ input[type="submit"]:hover {
   }
 }
 
-/* WP16 */
 .dash-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
