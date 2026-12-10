@@ -94,7 +94,7 @@ $items = dbGetAll($conn, 'relief_items', 'item_name');
         <form method="post">
             <label>Relief item
                 <select name="relief_item_id">
-                    <option value="">-- choose --</option>
+                    <option value=""> choose </option>
                     <?php foreach ($items as $i): ?>
                         <option value="<?= (int) $i['relief_item_id'] ?>" <?= $selected === (int) $i['relief_item_id'] ? 'selected' : '' ?>>
                             <?= relEsc($i['item_name'] . ' (' . $i['unit'] . ')') ?>
