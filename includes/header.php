@@ -47,11 +47,11 @@ if ($navIsAdmin) {
 }
 $navCurrent = basename($_SERVER['SCRIPT_NAME'] ?? '');
 $navActive = null;
-foreach ($navSections as $items) {
-    foreach ($items as $item) {
-        foreach ($item[2] as $prefix) {
-            if (strpos($navCurrent, $prefix) === 0) {
-                $navActive = $item[0];
+foreach ($navSections as $navitems) {
+    foreach ($navitems as $navitem) {
+        foreach ($navitem[2] as $navPrefix) {
+            if (strpos($navCurrent, $navPrefix) === 0) {
+                $navActive = $navitem[0];
                 break 3;
             }
         }
@@ -75,11 +75,11 @@ $navEsc = fn($v) => htmlspecialchars((string) ($v ?? ''), ENT_QUOTES, 'UTF-8');
         </span>
     </a>
     <nav class="side-nav" aria-label="Main menu">
-        <?php foreach ($navSections as $title => $items): ?>
-            <div class="side-group"><?= $navEsc($title) ?></div>
-            <?php foreach ($items as $item): ?>
-                <a href="<?= $navEsc($item[0]) ?>" class="<?= $item[0] === $navActive ? 'active' : '' ?>"
-                    <?= $item[0] === $navActive ? 'aria-current="page"' : '' ?>><?= $navEsc($item[1]) ?></a>
+        <?php foreach ($navSections as $navTitle => $navitems): ?>
+            <div class="side-group"><?= $navEsc($navTitle) ?></div>
+            <?php foreach ($navitems as $navitem): ?>
+                <a href="<?= $navEsc($navitem[0]) ?>" class="<?= $navitem[0] === $navActive ? 'active' : '' ?>"
+                    <?= $navitem[0] === $navActive ? 'aria-current="page"' : '' ?>><?= $navEsc($navitem[1]) ?></a>
             <?php endforeach; ?>
         <?php endforeach; ?>
     </nav>

@@ -224,7 +224,7 @@ input[type="submit"]:hover {
   background: #fde8e8;
   color: #a33;
   border: 1px solid #a33;
-  border-left-width: 5px;
+  border-left-width: 5px; 
   border-radius: 4px;
   padding: 10px 12px;
   margin: 10px 0;
